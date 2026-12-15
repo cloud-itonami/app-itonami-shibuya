@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shibuya-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiShibuya",
+  "ontologySha256": "7b203d0bdc02d42d385f4d31a840e9903cc81e9c786e534a156e8c522d9a44c2",
+  "ontologyMetadataSha256": "8dd021d54a4bc05b37172d771e7e84b6b822c288bd49f441faf1d29e0c992ed9",
+  "sdkTreeSha256": "4c1e77aff152b214f326affddadcce260eb0d63c2a2db89f6d5bd2cabcab9717",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "1187c2ea5b478d4624f8dbec59f8835f7271ee1b2754095ce5f96a616e94c8de"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ac017848b80120c79006f3f9e4b635e9c9c9a0d2e35e539d2394331c344fdaa2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "72097ea4d61bbc6ce928203d936260074a3384132ecac3354bf09ebece92b71b"
+    },
+    {
+      "path": "sdk/ontology/actions/computeRoadSpawnPoints.ts",
+      "sha256": "d3ed8b93c6320b0250d77dccca9733c6cf956f1e349b045750f15b7a17ad3713"
+    },
+    {
+      "path": "sdk/ontology/actions/generateAgentUrdf.ts",
+      "sha256": "ec3c6189b8c149d908781c419d0dc66ab9f3e71fbe4de4f81d09ab0165d1cda9"
+    },
+    {
+      "path": "sdk/ontology/actions/parseSceneEdn.ts",
+      "sha256": "41c0004651ad023c063b1797510050d04d0cb004664fe253e93c461077523cb5"
+    },
+    {
+      "path": "sdk/ontology/actions/updateSceneConfig.ts",
+      "sha256": "3793db3e960633dfa02a5202fa101327ba41ff9e1a712bf793a9ccd94ee548d0"
+    },
+    {
+      "path": "sdk/ontology/actions/validateStaticObstacleBounds.ts",
+      "sha256": "6856ec1bf0f0bccd673bb02742ed1bc647e7999ef409ee5afa9117d2c5806414"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "71792eb66162099534cf5e2ab4191b321b5d518f3d83f8140d61c0ae2ad5f34d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "61450c555a9b43813852498ff73eb21c42c4d56f71780e93156fd0b30546627d"
+    },
+    {
+      "path": "sdk/ontology/objects/Building.ts",
+      "sha256": "7a301fb2dd6dadda6a50f4249b4b2513c21a1b981dbcf2214c25318002618980"
+    },
+    {
+      "path": "sdk/ontology/objects/KamiAgent.ts",
+      "sha256": "19505aa3bb69ea360c6333f5c8abd818bb47c3611317053a2a3661a749c79267"
+    },
+    {
+      "path": "sdk/ontology/objects/PointObject.ts",
+      "sha256": "40f1d5a513b3b70a9ab96f1d5a31bc26be6eada936c3ac4ab9c333af346ce8f5"
+    },
+    {
+      "path": "sdk/ontology/objects/Road.ts",
+      "sha256": "0c1ada342d76a149fbb881c2389ccbac4b133fc6dcca8ef86daeaa270483757f"
+    },
+    {
+      "path": "sdk/ontology/objects/SceneConfig.ts",
+      "sha256": "c296e9696a3ee0d7ed108ce4c043781e10ba4f552d8471050bb8eee3d0a7ba16"
+    },
+    {
+      "path": "sdk/ontology/objects/ShibuyaScene.ts",
+      "sha256": "fa7f16b7a16a3a915d339b8cd69789246ff6220e7d0d9e9ad96d5ef03cf2c4bf"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
