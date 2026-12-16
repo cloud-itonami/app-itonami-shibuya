@@ -17,35 +17,37 @@ import type {
 
 export namespace SceneConfig {
   export type PropertyKeys =
-    | 'configId'
-    | 'configName'
+    | 'canonicalTargetId'
+    | 'configVersion'
     | 'createdAt'
+    | 'domainRef'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'maxAgents'
-    | 'physicsStepHz'
-    | 'spawnDensity'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly configuredScenes: ShibuyaScene.ObjectSet;
+    readonly governedScenes: $SingleLinkAccessor<ShibuyaScene>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfigId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly configId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfigName'
+     *   display name: 'ConfigVersion'
      */
-    readonly configName: $PropType['string'] | undefined;
+    readonly configVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,9 +57,21 @@ export namespace SceneConfig {
     /**
      *   property status: active
      *
+     *   display name: 'DomainRef'
+     */
+    readonly domainRef: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,21 +87,21 @@ export namespace SceneConfig {
     /**
      *   property status: active
      *
-     *   display name: 'MaxAgents'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maxAgents: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhysicsStepHz'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly physicsStepHz: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpawnDensity'
+     *   display name: 'StatusLabel'
      */
-    readonly spawnDensity: $PropType['double'] | undefined;
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +135,16 @@ export interface SceneConfig extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SceneConfig';
-  primaryKeyApiName: 'configId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SceneConfig.ObjectSet;
     props: SceneConfig.Props;
     linksType: SceneConfig.Links;
     strictProps: SceneConfig.StrictProps;
-    requiredProps: 'configId';
+    requiredProps: 'entityId';
     apiName: 'SceneConfig';
-    description: 'EDN configuration artifact that defines scene parameters, agent counts, and physics stepping settings for a simulation run.';
+    description: 'Configuration artifact controlling scene-level parameters, validation rules, and execution mode.';
     displayName: 'Scene Configuration';
     icon: {
       type: 'blueprint';
@@ -139,30 +153,30 @@ export interface SceneConfig extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      configuredScenes: $ObjectMetadata.Link<ShibuyaScene, true>;
+      governedScenes: $ObjectMetadata.Link<ShibuyaScene, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'configId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfigId'
+       *   display name: 'CanonicalTargetId'
        */
-      configId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfigName'
+       *   display name: 'ConfigVersion'
        */
-      configName: $PropertyDef<'string', 'nullable', 'single'>;
+      configVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,9 +186,21 @@ export interface SceneConfig extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DomainRef'
+       */
+      domainRef: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +216,21 @@ export interface SceneConfig extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaxAgents'
+       *   display name: 'OntologyVerificationState'
        */
-      maxAgents: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhysicsStepHz'
+       *   display name: 'RepositoryAnchorId'
        */
-      physicsStepHz: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpawnDensity'
+       *   display name: 'StatusLabel'
        */
-      spawnDensity: $PropertyDef<'double', 'nullable', 'single'>;
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +246,7 @@ export interface SceneConfig extends $ObjectTypeDefinition {
     };
     rid: 'ri.SceneConfig';
     status: 'ACTIVE';
-    titleProperty: 'configId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +256,7 @@ export const SceneConfig = {
   type: 'object',
   apiName: 'SceneConfig',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'configId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SceneConfig',

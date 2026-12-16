@@ -11,23 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateStaticObstacleBounds {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    buildingId: {
-      displayName: 'BuildingId';
+    buildingType: {
+      displayName: 'BuildingType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    centreX: {
-      displayName: 'CentreX';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    centreY: {
-      displayName: 'CentreY';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,11 +35,23 @@ export namespace validateStaticObstacleBounds {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    footprintArea: {
+      displayName: 'FootprintArea';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,32 +59,38 @@ export namespace validateStaticObstacleBounds {
       nullable: false;
       type: 'string';
     };
-    name: {
-      displayName: 'Name';
+    heightMeters: {
+      displayName: 'HeightMeters';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    isStaticObstacle: {
+      displayName: 'IsStaticObstacle';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    osmId: {
+      displayName: 'OsmId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    obstacleMaxX: {
-      displayName: 'ObstacleMaxX';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    obstacleMinX: {
-      displayName: 'ObstacleMinX';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    obstacleMinY: {
-      displayName: 'ObstacleMinY';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    sceneId: {
-      displayName: 'SceneId';
+    staticObstacleBounds: {
+      displayName: 'StaticObstacleBounds';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -98,32 +110,36 @@ export namespace validateStaticObstacleBounds {
   };
 
   /**
-   * Validate that a Building's static-obstacle bounding box is consistent with its centre coordinates and does not overlap adjacent roads.
+   * Computes and validates AABB static-obstacle bounds for a building, updating the bounds field.
    */
   export interface Params {
-    readonly buildingId: ActionParam.PrimitiveType<'string'>;
+    readonly buildingType: ActionParam.PrimitiveType<'string'>;
 
-    readonly centreX: ActionParam.PrimitiveType<'double'>;
-
-    readonly centreY: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly footprintArea?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly name: ActionParam.PrimitiveType<'string'>;
+    readonly heightMeters: ActionParam.PrimitiveType<'double'>;
 
-    readonly obstacleMaxX?: ActionParam.PrimitiveType<'double'> | null;
+    readonly isStaticObstacle?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly obstacleMinX?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly obstacleMinY?: ActionParam.PrimitiveType<'double'> | null;
+    readonly osmId: ActionParam.PrimitiveType<'string'>;
 
-    readonly sceneId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly staticObstacleBounds?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +149,7 @@ export namespace validateStaticObstacleBounds {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Validate that a Building's static-obstacle bounding box is consistent with its centre coordinates and does not overlap adjacent roads.
+     * Computes and validates AABB static-obstacle bounds for a building, updating the bounds field.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateStaticObstacleBounds.Params,
@@ -148,31 +164,33 @@ export namespace validateStaticObstacleBounds {
 }
 
 /**
- * Validate that a Building's static-obstacle bounding box is consistent with its centre coordinates and does not overlap adjacent roads.
+ * Computes and validates AABB static-obstacle bounds for a building, updating the bounds field.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} buildingId
- * @param {ActionParam.PrimitiveType<"double">} centreX
- * @param {ActionParam.PrimitiveType<"double">} centreY
+ * @param {ActionParam.PrimitiveType<"string">} buildingType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} [footprintArea]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} name
- * @param {ActionParam.PrimitiveType<"double">} [obstacleMaxX]
- * @param {ActionParam.PrimitiveType<"double">} [obstacleMinX]
- * @param {ActionParam.PrimitiveType<"double">} [obstacleMinY]
- * @param {ActionParam.PrimitiveType<"string">} [sceneId]
+ * @param {ActionParam.PrimitiveType<"double">} heightMeters
+ * @param {ActionParam.PrimitiveType<"boolean">} [isStaticObstacle]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} osmId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [staticObstacleBounds]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateStaticObstacleBounds extends ActionDefinition<validateStaticObstacleBounds.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateStaticObstacleBounds';
-    description: "Validate that a Building's static-obstacle bounding box is consistent with its centre coordinates and does not overlap adjacent roads.";
+    description: 'Computes and validates AABB static-obstacle bounds for a building, updating the bounds field.';
     displayName: 'Validate Static Obstacle Bounds';
     modifiedEntities: {
       Building: {

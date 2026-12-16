@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-shibuya")
   (:iri-base "https://itonami.cloud/ns/shibuya-street-digital-twin#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :shibuya-street-digital-twin/ShibuyaScene
     (:extends [:kotoba/Resource])
-    (:implements [:shibuya-street-digital-twin/DomainGovernedArtifact])
-    (:primary-key :shibuya-street-digital-twin/sceneId)
-    (:required [:shibuya-street-digital-twin/sceneId :shibuya-street-digital-twin/sceneName :shibuya-street-digital-twin/isicRev5Code :shibuya-street-digital-twin/blueprintId :shibuya-street-digital-twin/configId])
-    (:invariant "A SceneModel must contain at least one Road and one Building; PointObjects must have valid footprintRadius > 0.")
-    (:meaning "Pure data/config layer owning the Scene model (buildings, roads, point objects) and its derived geometry."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shibuya-street-digital-twin/entityId)
+    (:required [:shibuya-street-digital-twin/entityId :shibuya-street-digital-twin/sceneName :shibuya-street-digital-twin/sourceEdnPath :shibuya-street-digital-twin/buildingCount :shibuya-street-digital-twin/roadCount :shibuya-street-digital-twin/pointObjectCount :shibuya-street-digital-twin/lastParsedAt])
+    (:invariant "A ShibuyaScene must have at least one Building and one Road linked before it can be submitted for physics simulation.")
+    (:meaning "governed-artifact"))
 
   (class :shibuya-street-digital-twin/Building
     (:extends [:kotoba/Resource])
-    (:implements [:shibuya-street-digital-twin/DomainGovernedArtifact])
-    (:primary-key :shibuya-street-digital-twin/buildingId)
-    (:required [:shibuya-street-digital-twin/buildingId :shibuya-street-digital-twin/name :shibuya-street-digital-twin/centreX :shibuya-street-digital-twin/centreY :shibuya-street-digital-twin/obstacleMinX :shibuya-street-digital-twin/obstacleMinY :shibuya-street-digital-twin/obstacleMaxX :shibuya-street-digital-twin/sceneId])
-    (:invariant "Every AgentKinematics instance must have dofCount exactly 4 and massKg > 0.")
-    (:meaning "4-DOF agent URDF generator producing kinematic structure for kami-genesis multi-agent simulation."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shibuya-street-digital-twin/entityId)
+    (:required [:shibuya-street-digital-twin/entityId :shibuya-street-digital-twin/osmId :shibuya-street-digital-twin/buildingType :shibuya-street-digital-twin/heightMeters :shibuya-street-digital-twin/footprintArea :shibuya-street-digital-twin/staticObstacleBounds :shibuya-street-digital-twin/isStaticObstacle])
+    (:invariant "A KamiAgent must be linked to exactly one Road via spawnedOnRoad, and the spawnPointIndex must be within the road's spawnPointCount.")
+    (:meaning "spawn-linkage"))
 
   (class :shibuya-street-digital-twin/Road
     (:extends [:kotoba/Resource])
-    (:implements [:shibuya-street-digital-twin/DomainGovernedArtifact])
-    (:primary-key :shibuya-street-digital-twin/roadId)
-    (:required [:shibuya-street-digital-twin/roadId :shibuya-street-digital-twin/name :shibuya-street-digital-twin/lengthMeters :shibuya-street-digital-twin/laneCount :shibuya-street-digital-twin/speedLimitKph :shibuya-street-digital-twin/sceneId])
-    (:invariant "Each PointAssetLookup entry must have a valid colourHex matching the pattern #RRGGBB and footprintRadius > 0.")
-    (:meaning "Point-asset footprint and colour lookup tables mapping asset types to visual properties."))
-
-  (class :shibuya-street-digital-twin/PointObject
-    (:extends [:kotoba/Resource])
-    (:implements [:shibuya-street-digital-twin/DomainGovernedArtifact])
-    (:primary-key :shibuya-street-digital-twin/pointObjectId)
-    (:required [:shibuya-street-digital-twin/pointObjectId :shibuya-street-digital-twin/assetType :shibuya-street-digital-twin/positionX :shibuya-street-digital-twin/positionY :shibuya-street-digital-twin/footprintRadius :shibuya-street-digital-twin/colourHex :shibuya-street-digital-twin/sceneId])
-    (:invariant "RoadSampler must produce spawn points only along Road segments with laneCount >= 1.")
-    (:meaning "Road-sampled spawn point derivation from the OSM city mesh road network."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shibuya-street-digital-twin/entityId)
+    (:required [:shibuya-street-digital-twin/entityId :shibuya-street-digital-twin/osmId :shibuya-street-digital-twin/roadType :shibuya-street-digital-twin/lengthMeters :shibuya-street-digital-twin/laneCount :shibuya-street-digital-twin/spawnPointCount])
+    (:invariant "A Building or PointObject marked isStaticObstacle must have a valid staticObstacleBounds or footprintRadiusMeters before scene validation pa")
+    (:meaning "collision-safety"))
 
   (class :shibuya-street-digital-twin/KamiAgent
     (:extends [:kotoba/Resource])
-    (:implements [:shibuya-street-digital-twin/DomainGovernedArtifact])
-    (:primary-key :shibuya-street-digital-twin/agentId)
-    (:required [:shibuya-street-digital-twin/agentId :shibuya-street-digital-twin/agentType :shibuya-street-digital-twin/spawnRoadId :shibuya-street-digital-twin/dofCount :shibuya-street-digital-twin/massKg :shibuya-street-digital-twin/isActive :shibuya-street-digital-twin/roadId])
-    (:invariant "SceneEdnParser must reject EDN forms missing :itonami.blueprint/id or :itonami.blueprint/name keys.")
-    (:meaning "Pure EDN parsing layer that reads scene configuration files and produces SceneModel instances without I/O."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shibuya-street-digital-twin/entityId)
+    (:required [:shibuya-street-digital-twin/entityId :shibuya-street-digital-twin/agentType :shibuya-street-digital-twin/spawnPointIndex :shibuya-street-digital-twin/urdfPath :shibuya-street-digital-twin/jointCount :shibuya-street-digital-twin/massKg :shibuya-street-digital-twin/isActive])
+    (:invariant "A SceneConfig with executionMode set to validate-and-execute must have a non-empty validationDigest matching the current scene state.")
+    (:meaning "execution-gate"))
 
   (class :shibuya-street-digital-twin/SceneConfig
     (:extends [:kotoba/Resource])
-    (:implements [:shibuya-street-digital-twin/DomainGovernedArtifact])
-    (:primary-key :shibuya-street-digital-twin/configId)
-    (:required [:shibuya-street-digital-twin/configId :shibuya-street-digital-twin/configName :shibuya-street-digital-twin/maxAgents :shibuya-street-digital-twin/physicsStepHz :shibuya-street-digital-twin/spawnDensity])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shibuya-street-digital-twin/entityId)
+    (:required [:shibuya-street-digital-twin/entityId :shibuya-street-digital-twin/configVersion :shibuya-street-digital-twin/statusLabel :shibuya-street-digital-twin/domainRef])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "EDN configuration artifact that defines scene parameters, agent counts, and physics stepping settings for a simulation run."))
+    (:meaning "Configuration artifact controlling scene-level parameters, validation rules, and execution mode."))
 
-  (relation :shibuya-street-digital-twin/sceneContainsBuilding
+  (class :shibuya-street-digital-twin/PointObject
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shibuya-street-digital-twin/entityId)
+    (:required [:shibuya-street-digital-twin/entityId :shibuya-street-digital-twin/osmId :shibuya-street-digital-twin/pointType :shibuya-street-digital-twin/footprintRadiusMeters :shibuya-street-digital-twin/colourHex :shibuya-street-digital-twin/isStaticObstacle])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A point-asset entity (traffic light, sign, lamppost) with footprint and colour lookup data."))
+
+  (relation :shibuya-street-digital-twin/containsBuilding
     (:from :shibuya-street-digital-twin/ShibuyaScene)
     (:to :shibuya-street-digital-twin/Building)
-    (:foreign-key :shibuya-street-digital-twin/sceneId))
+    (:foreign-key :shibuya-street-digital-twin/entityId))
 
-  (relation :shibuya-street-digital-twin/sceneContainsRoad
+  (relation :shibuya-street-digital-twin/containsRoad
     (:from :shibuya-street-digital-twin/ShibuyaScene)
     (:to :shibuya-street-digital-twin/Road)
-    (:foreign-key :shibuya-street-digital-twin/sceneId))
+    (:foreign-key :shibuya-street-digital-twin/entityId))
 
-  (relation :shibuya-street-digital-twin/sceneContainsPointObject
+  (relation :shibuya-street-digital-twin/containsPointObject
     (:from :shibuya-street-digital-twin/ShibuyaScene)
     (:to :shibuya-street-digital-twin/PointObject)
-    (:foreign-key :shibuya-street-digital-twin/sceneId))
+    (:foreign-key :shibuya-street-digital-twin/entityId))
 
-  (relation :shibuya-street-digital-twin/roadSpawnPointForAgent
-    (:from :shibuya-street-digital-twin/Road)
-    (:to :shibuya-street-digital-twin/KamiAgent)
-    (:foreign-key :shibuya-street-digital-twin/roadId))
+  (relation :shibuya-street-digital-twin/spawnedOnRoad
+    (:from :shibuya-street-digital-twin/KamiAgent)
+    (:to :shibuya-street-digital-twin/Road)
+    (:foreign-key :shibuya-street-digital-twin/entityId))
 
-  (relation :shibuya-street-digital-twin/sceneConfiguresScene
-    (:from :shibuya-street-digital-twin/SceneConfig)
-    (:to :shibuya-street-digital-twin/ShibuyaScene)
-    (:foreign-key :shibuya-street-digital-twin/configId))
+  (relation :shibuya-street-digital-twin/governedSceneConfig
+    (:from :shibuya-street-digital-twin/ShibuyaScene)
+    (:to :shibuya-street-digital-twin/SceneConfig)
+    (:foreign-key :shibuya-street-digital-twin/entityId))
+
+  (cross-relation :shibuya-street-digital-twin/shibuyaStreetDigitalTwinToRepositoryAnchor
+    (:from :shibuya-street-digital-twin/ShibuyaScene)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :shibuya-street-digital-twin/repositoryAnchorId))
+
+  (cross-relation :shibuya-street-digital-twin/shibuyaStreetDigitalTwinToCanonicalParent
+    (:from :shibuya-street-digital-twin/ShibuyaScene)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :shibuya-street-digital-twin/canonicalTargetId))
 
   (action :shibuya-street-digital-twin/parse-scene-edn
     (:target :shibuya-street-digital-twin/ShibuyaScene)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Parse a scene EDN file from the resources directory into a ShibuyaScene object, extracting buildings, roads, and point objects."))
+    (:meaning "Parses a scene EDN file into a ShibuyaScene object, populating building, road, and point-object counts."))
 
   (action :shibuya-street-digital-twin/generate-agent-urdf
     (:target :shibuya-street-digital-twin/KamiAgent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generate a 4-DOF URDF kinematic structure for a KamiAgent based on its agent type and mass properties."))
+    (:meaning "Generates a 4-DOF agent URDF from the kami-genesis template and assigns it to the agent."))
 
   (action :shibuya-street-digital-twin/compute-road-spawn-points
     (:target :shibuya-street-digital-twin/Road)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Derive road-sampled spawn points along a Road segment for agent placement during simulation initialization."))
+    (:meaning "Derives spawn points along road geometry and updates the spawn-point count on the road."))
 
   (action :shibuya-street-digital-twin/validate-static-obstacle-bounds
     (:target :shibuya-street-digital-twin/Building)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Validate that a Building's static-obstacle bounding box is consistent with its centre coordinates and does not overlap adjacent roads."))
+    (:meaning "Computes and validates AABB static-obstacle bounds for a building, updating the bounds field."))
 
   (action :shibuya-street-digital-twin/update-scene-config
     (:target :shibuya-street-digital-twin/SceneConfig)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Update physics stepping parameters, agent limits, or spawn density on a SceneConfig artifact."))
+    (:meaning "Updates the scene configuration including validation digest, execution mode, and egress posture."))
 
 )

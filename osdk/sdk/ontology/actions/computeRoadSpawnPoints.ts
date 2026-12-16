@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeRoadSpawnPoints {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace computeRoadSpawnPoints {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -38,7 +50,7 @@ export namespace computeRoadSpawnPoints {
     laneCount: {
       displayName: 'LaneCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     lengthMeters: {
@@ -47,29 +59,35 @@ export namespace computeRoadSpawnPoints {
       nullable: false;
       type: 'double';
     };
-    name: {
-      displayName: 'Name';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    roadId: {
-      displayName: 'RoadId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sceneId: {
-      displayName: 'SceneId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    speedLimitKph: {
-      displayName: 'SpeedLimitKph';
+    osmId: {
+      displayName: 'OsmId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    roadType: {
+      displayName: 'RoadType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    spawnPointCount: {
+      displayName: 'SpawnPointCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +104,34 @@ export namespace computeRoadSpawnPoints {
   };
 
   /**
-   * Derive road-sampled spawn points along a Road segment for agent placement during simulation initialization.
+   * Derives spawn points along road geometry and updates the spawn-point count on the road.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly laneCount: ActionParam.PrimitiveType<'integer'>;
+    readonly laneCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly lengthMeters: ActionParam.PrimitiveType<'double'>;
 
-    readonly name: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly roadId: ActionParam.PrimitiveType<'string'>;
+    readonly osmId: ActionParam.PrimitiveType<'string'>;
 
-    readonly sceneId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly speedLimitKph?: ActionParam.PrimitiveType<'double'> | null;
+    readonly roadType: ActionParam.PrimitiveType<'string'>;
+
+    readonly spawnPointCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace computeRoadSpawnPoints {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Derive road-sampled spawn points along a Road segment for agent placement during simulation initialization.
+     * Derives spawn points along road geometry and updates the spawn-point count on the road.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeRoadSpawnPoints.Params,
@@ -132,29 +156,32 @@ export namespace computeRoadSpawnPoints {
 }
 
 /**
- * Derive road-sampled spawn points along a Road segment for agent placement during simulation initialization.
+ * Derives spawn points along road geometry and updates the spawn-point count on the road.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} laneCount
+ * @param {ActionParam.PrimitiveType<"integer">} [laneCount]
  * @param {ActionParam.PrimitiveType<"double">} lengthMeters
- * @param {ActionParam.PrimitiveType<"string">} name
- * @param {ActionParam.PrimitiveType<"string">} roadId
- * @param {ActionParam.PrimitiveType<"string">} [sceneId]
- * @param {ActionParam.PrimitiveType<"double">} [speedLimitKph]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} osmId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} roadType
+ * @param {ActionParam.PrimitiveType<"integer">} [spawnPointCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeRoadSpawnPoints extends ActionDefinition<computeRoadSpawnPoints.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeRoadSpawnPoints';
-    description: 'Derive road-sampled spawn points along a Road segment for agent placement during simulation initialization.';
+    description: 'Derives spawn points along road geometry and updates the spawn-point count on the road.';
     displayName: 'Compute Road Spawn Points';
     modifiedEntities: {
       Road: {

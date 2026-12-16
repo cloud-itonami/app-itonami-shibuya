@@ -18,25 +18,34 @@ import type {
 
 export namespace Road {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'laneCount'
     | 'lengthMeters'
-    | 'name'
-    | 'roadId'
-    | 'sceneId'
-    | 'speedLimitKph'
+    | 'ontologyVerificationState'
+    | 'osmId'
+    | 'repositoryAnchorId'
+    | 'roadType'
+    | 'spawnPointCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly road: $SingleLinkAccessor<KamiAgent>;
     readonly scene: $SingleLinkAccessor<ShibuyaScene>;
-    readonly spawnedAgents: KamiAgent.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,6 +58,12 @@ export namespace Road {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +91,33 @@ export namespace Road {
     /**
      *   property status: active
      *
-     *   display name: 'Name'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly name: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoadId'
+     *   display name: 'OsmId'
      */
-    readonly roadId: $PropType['string'];
+    readonly osmId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SceneId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sceneId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpeedLimitKph'
+     *   display name: 'RoadType'
      */
-    readonly speedLimitKph: $PropType['double'] | undefined;
+    readonly roadType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpawnPointCount'
+     */
+    readonly spawnPointCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +151,16 @@ export interface Road extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Road';
-  primaryKeyApiName: 'roadId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Road.ObjectSet;
     props: Road.Props;
     linksType: Road.Links;
     strictProps: Road.StrictProps;
-    requiredProps: 'roadId';
+    requiredProps: 'entityId';
     apiName: 'Road';
-    description: 'A road segment within the Shibuya scene mesh, used for road-sampled agent spawn points.';
+    description: 'A road segment within the Shibuya scene, used for spawn-point sampling and agent pathfinding.';
     displayName: 'Road';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,25 @@ export interface Road extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      road: $ObjectMetadata.Link<KamiAgent, false>;
       scene: $ObjectMetadata.Link<ShibuyaScene, false>;
-      spawnedAgents: $ObjectMetadata.Link<KamiAgent, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'roadId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,6 +200,12 @@ export interface Road extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +233,33 @@ export interface Road extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Name'
+       *   display name: 'OntologyVerificationState'
        */
-      name: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoadId'
+       *   display name: 'OsmId'
        */
-      roadId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      osmId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SceneId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sceneId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpeedLimitKph'
+       *   display name: 'RoadType'
        */
-      speedLimitKph: $PropertyDef<'double', 'nullable', 'single'>;
+      roadType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpawnPointCount'
+       */
+      spawnPointCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +275,7 @@ export interface Road extends $ObjectTypeDefinition {
     };
     rid: 'ri.Road';
     status: 'ACTIVE';
-    titleProperty: 'roadId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +285,7 @@ export const Road = {
   type: 'object',
   apiName: 'Road',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'roadId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Road',

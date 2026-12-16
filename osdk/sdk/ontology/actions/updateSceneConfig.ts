@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateSceneConfig {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    configId: {
-      displayName: 'ConfigId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    configName: {
-      displayName: 'ConfigName';
+    configVersion: {
+      displayName: 'ConfigVersion';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -29,11 +29,23 @@ export namespace updateSceneConfig {
       nullable: false;
       type: 'timestamp';
     };
+    domainRef: {
+      displayName: 'DomainRef';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,23 +59,23 @@ export namespace updateSceneConfig {
       nullable: false;
       type: 'string';
     };
-    maxAgents: {
-      displayName: 'MaxAgents';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    physicsStepHz: {
-      displayName: 'PhysicsStepHz';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    spawnDensity: {
-      displayName: 'SpawnDensity';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    statusLabel: {
+      displayName: 'StatusLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +92,30 @@ export namespace updateSceneConfig {
   };
 
   /**
-   * Update physics stepping parameters, agent limits, or spawn density on a SceneConfig artifact.
+   * Updates the scene configuration including validation digest, execution mode, and egress posture.
    */
   export interface Params {
-    readonly configId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly configName: ActionParam.PrimitiveType<'string'>;
+    readonly configVersion: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly domainRef: ActionParam.PrimitiveType<'string'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly maxAgents: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly physicsStepHz: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly spawnDensity?: ActionParam.PrimitiveType<'double'> | null;
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace updateSceneConfig {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Update physics stepping parameters, agent limits, or spawn density on a SceneConfig artifact.
+     * Updates the scene configuration including validation digest, execution mode, and egress posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateSceneConfig.Params,
@@ -124,28 +140,30 @@ export namespace updateSceneConfig {
 }
 
 /**
- * Update physics stepping parameters, agent limits, or spawn density on a SceneConfig artifact.
+ * Updates the scene configuration including validation digest, execution mode, and egress posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} configId
- * @param {ActionParam.PrimitiveType<"string">} configName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} configVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} domainRef
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} maxAgents
- * @param {ActionParam.PrimitiveType<"double">} physicsStepHz
- * @param {ActionParam.PrimitiveType<"double">} [spawnDensity]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateSceneConfig extends ActionDefinition<updateSceneConfig.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateSceneConfig';
-    description: 'Update physics stepping parameters, agent limits, or spawn density on a SceneConfig artifact.';
+    description: 'Updates the scene configuration including validation digest, execution mode, and egress posture.';
     displayName: 'Update Scene Configuration';
     modifiedEntities: {
       SceneConfig: {
