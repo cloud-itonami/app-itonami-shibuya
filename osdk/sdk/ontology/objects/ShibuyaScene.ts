@@ -5,6 +5,8 @@ import type { Building } from './Building.js';
 import type { Road } from './Road.js';
 import type { PointObject } from './PointObject.js';
 import type { SceneConfig } from './SceneConfig.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,38 +22,45 @@ import type {
 
 export namespace ShibuyaScene {
   export type PropertyKeys =
-    | 'blueprintId'
-    | 'configId'
+    | 'buildingCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicRev5Code'
-    | 'sceneId'
+    | 'lastParsedAt'
+    | 'ontologyVerificationState'
+    | 'pointObjectCount'
+    | 'repositoryAnchorId'
+    | 'roadCount'
     | 'sceneName'
+    | 'sourceEdnPath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly buildings: Building.ObjectSet;
-    readonly config: $SingleLinkAccessor<SceneConfig>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly pointObjects: PointObject.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly roads: Road.ObjectSet;
+    readonly sceneConfig: SceneConfig.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlueprintId'
+     *   display name: 'BuildingCount'
      */
-    readonly blueprintId: $PropType['string'] | undefined;
+    readonly buildingCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfigId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly configId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,6 +76,12 @@ export namespace ShibuyaScene {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -79,21 +94,45 @@ export namespace ShibuyaScene {
     /**
      *   property status: active
      *
-     *   display name: 'IsicRev5Code'
+     *   display name: 'LastParsedAt'
      */
-    readonly isicRev5Code: $PropType['string'] | undefined;
+    readonly lastParsedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SceneId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sceneId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PointObjectCount'
+     */
+    readonly pointObjectCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RoadCount'
+     */
+    readonly roadCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SceneName'
      */
     readonly sceneName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceEdnPath'
+     */
+    readonly sourceEdnPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -127,16 +166,16 @@ export interface ShibuyaScene extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ShibuyaScene';
-  primaryKeyApiName: 'sceneId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ShibuyaScene.ObjectSet;
     props: ShibuyaScene.Props;
     linksType: ShibuyaScene.Links;
     strictProps: ShibuyaScene.StrictProps;
-    requiredProps: 'sceneId';
+    requiredProps: 'entityId';
     apiName: 'ShibuyaScene';
-    description: 'Top-level scene artifact representing the parsed digital-twin environment for the Shibuya district, containing buildings, roads, and point objects.';
+    description: 'Top-level scene artifact representing the parsed EDN scene model for the Shibuya district digital twin.';
     displayName: 'Shibuya Scene';
     icon: {
       type: 'blueprint';
@@ -145,33 +184,35 @@ export interface ShibuyaScene extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       buildings: $ObjectMetadata.Link<Building, true>;
-      config: $ObjectMetadata.Link<SceneConfig, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       pointObjects: $ObjectMetadata.Link<PointObject, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       roads: $ObjectMetadata.Link<Road, true>;
+      sceneConfig: $ObjectMetadata.Link<SceneConfig, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sceneId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BlueprintId'
+       *   display name: 'BuildingCount'
        */
-      blueprintId: $PropertyDef<'string', 'nullable', 'single'>;
+      buildingCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfigId'
+       *   display name: 'CanonicalTargetId'
        */
-      configId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,6 +228,12 @@ export interface ShibuyaScene extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -199,21 +246,45 @@ export interface ShibuyaScene extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicRev5Code'
+       *   display name: 'LastParsedAt'
        */
-      isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
+      lastParsedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SceneId'
+       *   display name: 'OntologyVerificationState'
        */
-      sceneId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PointObjectCount'
+       */
+      pointObjectCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RoadCount'
+       */
+      roadCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SceneName'
        */
       sceneName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceEdnPath'
+       */
+      sourceEdnPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,7 +300,7 @@ export interface ShibuyaScene extends $ObjectTypeDefinition {
     };
     rid: 'ri.ShibuyaScene';
     status: 'ACTIVE';
-    titleProperty: 'sceneId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -239,7 +310,7 @@ export const ShibuyaScene = {
   type: 'object',
   apiName: 'ShibuyaScene',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sceneId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ShibuyaScene',

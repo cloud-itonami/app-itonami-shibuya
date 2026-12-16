@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-shibuya under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,25 @@ export const objShibuyaScene = defineObject({
   apiName: "ShibuyaScene",
   displayName: "Shibuya Scene",
   pluralDisplayName: "Shibuya Scenes",
-  description: "Top-level scene artifact representing the parsed digital-twin environment for the Shibuya district, containing buildings, roads, and point objects.",
-  primaryKeyPropertyApiName: "sceneId",
-  titlePropertyApiName: "sceneId",
+  description: "Top-level scene artifact representing the parsed EDN scene model for the Shibuya district digital twin.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    sceneId: str(),
+    entityId: str(),
     sceneName: str(),
-    isicRev5Code: str(),
-    blueprintId: str(),
-    configId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sourceEdnPath: str(),
+    buildingCount: int(),
+    roadCount: int(),
+    pointObjectCount: int(),
+    lastParsedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,23 +156,25 @@ export const objBuilding = defineObject({
   apiName: "Building",
   displayName: "Building",
   pluralDisplayName: "Buildings",
-  description: "A building entity within the Shibuya scene, derived from OSM city mesh data with static-obstacle bounds.",
-  primaryKeyPropertyApiName: "buildingId",
-  titlePropertyApiName: "buildingId",
+  description: "A building entity within the Shibuya scene, carrying OSM-derived geometry and static-obstacle bounds.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    buildingId: str(),
-    name: str(),
-    centreX: dbl(),
-    centreY: dbl(),
-    obstacleMinX: dbl(),
-    obstacleMinY: dbl(),
-    obstacleMaxX: dbl(),
-    sceneId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    osmId: str(),
+    buildingType: str(),
+    heightMeters: dbl(),
+    footprintArea: dbl(),
+    staticObstacleBounds: str(),
+    isStaticObstacle: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,46 +184,24 @@ export const objRoad = defineObject({
   apiName: "Road",
   displayName: "Road",
   pluralDisplayName: "Roads",
-  description: "A road segment within the Shibuya scene mesh, used for road-sampled agent spawn points.",
-  primaryKeyPropertyApiName: "roadId",
-  titlePropertyApiName: "roadId",
+  description: "A road segment within the Shibuya scene, used for spawn-point sampling and agent pathfinding.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    roadId: str(),
-    name: str(),
+    entityId: str(),
+    osmId: str(),
+    roadType: str(),
     lengthMeters: dbl(),
     laneCount: int(),
-    speedLimitKph: dbl(),
-    sceneId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPointObject = defineObject({
-  apiName: "PointObject",
-  displayName: "Point Object",
-  pluralDisplayName: "Point Objects",
-  description: "A point-asset entity (e.g. traffic light, sign, lamp) within the scene with footprint and colour lookup data.",
-  primaryKeyPropertyApiName: "pointObjectId",
-  titlePropertyApiName: "pointObjectId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    pointObjectId: str(),
-    assetType: str(),
-    positionX: dbl(),
-    positionY: dbl(),
-    footprintRadius: dbl(),
-    colourHex: str(),
-    sceneId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    spawnPointCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,22 +211,25 @@ export const objKamiAgent = defineObject({
   apiName: "KamiAgent",
   displayName: "Kami Agent",
   pluralDisplayName: "Kami Agents",
-  description: "A 4-DOF multi-agent entity in the kami-genesis full-physics simulation, with URDF-generated kinematic structure.",
-  primaryKeyPropertyApiName: "agentId",
-  titlePropertyApiName: "agentId",
+  description: "A 4-DOF physics agent generated from the kami-genesis URDF template, positioned within the scene.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    agentId: str(),
+    entityId: str(),
     agentType: str(),
-    spawnRoadId: str(),
-    dofCount: int(),
+    spawnPointIndex: int(),
+    urdfPath: str(),
+    jointCount: int(),
     massKg: dbl(),
     isActive: bool(),
-    roadId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -207,27 +239,56 @@ export const objSceneConfig = defineObject({
   apiName: "SceneConfig",
   displayName: "Scene Configuration",
   pluralDisplayName: "Scene Configurations",
-  description: "EDN configuration artifact that defines scene parameters, agent counts, and physics stepping settings for a simulation run.",
-  primaryKeyPropertyApiName: "configId",
-  titlePropertyApiName: "configId",
+  description: "Configuration artifact controlling scene-level parameters, validation rules, and execution mode.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    configId: str(),
-    configName: str(),
-    maxAgents: int(),
-    physicsStepHz: dbl(),
-    spawnDensity: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    configVersion: str(),
+    statusLabel: str(),
+    domainRef: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkSceneContainsBuilding = defineLink({
-  apiName: "sceneContainsBuilding",
+export const objPointObject = defineObject({
+  apiName: "PointObject",
+  displayName: "Point Object",
+  pluralDisplayName: "Point Objects",
+  description: "A point-asset entity (traffic light, sign, lamppost) with footprint and colour lookup data.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    osmId: str(),
+    pointType: str(),
+    footprintRadiusMeters: dbl(),
+    colourHex: str(),
+    isStaticObstacle: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkContainsBuilding = defineLink({
+  apiName: "containsBuilding",
   one: {
     object: objShibuyaScene,
     metadata: {
@@ -246,11 +307,11 @@ export const linkSceneContainsBuilding = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sceneId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSceneContainsRoad = defineLink({
-  apiName: "sceneContainsRoad",
+export const linkContainsRoad = defineLink({
+  apiName: "containsRoad",
   one: {
     object: objShibuyaScene,
     metadata: {
@@ -269,11 +330,11 @@ export const linkSceneContainsRoad = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sceneId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSceneContainsPointObject = defineLink({
-  apiName: "sceneContainsPointObject",
+export const linkContainsPointObject = defineLink({
+  apiName: "containsPointObject",
   one: {
     object: objShibuyaScene,
     metadata: {
@@ -292,13 +353,13 @@ export const linkSceneContainsPointObject = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sceneId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkRoadSpawnPointForAgent = defineLink({
-  apiName: "roadSpawnPointForAgent",
+export const linkSpawnedOnRoad = defineLink({
+  apiName: "spawnedOnRoad",
   one: {
-    object: objRoad,
+    object: objKamiAgent,
     metadata: {
       apiName: "spawnedAgents",
       displayName: "spawnedAgents",
@@ -307,51 +368,97 @@ export const linkRoadSpawnPointForAgent = defineLink({
     },
   },
   toMany: {
-    object: objKamiAgent,
+    object: objRoad,
     metadata: {
-      apiName: "spawnRoad",
-      displayName: "spawnRoad",
-      pluralDisplayName: "spawnRoad",
+      apiName: "road",
+      displayName: "road",
+      pluralDisplayName: "road",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "roadId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSceneConfiguresScene = defineLink({
-  apiName: "sceneConfiguresScene",
+export const linkGovernedSceneConfig = defineLink({
+  apiName: "governedSceneConfig",
   one: {
+    object: objShibuyaScene,
+    metadata: {
+      apiName: "sceneConfig",
+      displayName: "sceneConfig",
+      pluralDisplayName: "sceneConfig",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objSceneConfig,
     metadata: {
-      apiName: "configuredScenes",
-      displayName: "configuredScenes",
-      pluralDisplayName: "configuredScenes",
+      apiName: "governedScenes",
+      displayName: "governedScenes",
+      pluralDisplayName: "governedScenes",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "shibuyaStreetDigitalTwinToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "shibuyaStreetDigitalTwinGovernedRecords",
+      displayName: "shibuyaStreetDigitalTwinGovernedRecords",
+      pluralDisplayName: "shibuyaStreetDigitalTwinGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objShibuyaScene,
     metadata: {
-      apiName: "config",
-      displayName: "config",
-      pluralDisplayName: "config",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "configId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "shibuyaStreetDigitalTwinToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "shibuyaStreetDigitalTwinDomainItems",
+      displayName: "shibuyaStreetDigitalTwinDomainItems",
+      pluralDisplayName: "shibuyaStreetDigitalTwinDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objShibuyaScene,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionParseSceneEdn = defineCreateObjectAction({
   objectType: objShibuyaScene,
   apiName: "parse-scene-edn",
   displayName: "Parse Scene EDN",
-  description: "Parse a scene EDN file from the resources directory into a ShibuyaScene object, extracting buildings, roads, and point objects.",
+  description: "Parses a scene EDN file into a ShibuyaScene object, populating building, road, and point-object counts.",
   status: "active",
   parameterConfiguration: {
-    sceneId: reqStr(),
+    entityId: reqStr(),
     sceneName: reqStr(),
-    isicRev5Code: reqStr(),
-    blueprintId: reqStr(),
+    sourceEdnPath: reqStr(),
+    buildingCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -364,13 +471,13 @@ export const actionGenerateAgentUrdf = defineCreateObjectAction({
   objectType: objKamiAgent,
   apiName: "generate-agent-urdf",
   displayName: "Generate Agent URDF",
-  description: "Generate a 4-DOF URDF kinematic structure for a KamiAgent based on its agent type and mass properties.",
+  description: "Generates a 4-DOF agent URDF from the kami-genesis template and assigns it to the agent.",
   status: "active",
   parameterConfiguration: {
-    agentId: reqStr(),
+    entityId: reqStr(),
     agentType: reqStr(),
-    spawnRoadId: reqStr(),
-    dofCount: reqInt(),
+    spawnPointIndex: reqInt(),
+    urdfPath: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -383,13 +490,13 @@ export const actionComputeRoadSpawnPoints = defineCreateObjectAction({
   objectType: objRoad,
   apiName: "compute-road-spawn-points",
   displayName: "Compute Road Spawn Points",
-  description: "Derive road-sampled spawn points along a Road segment for agent placement during simulation initialization.",
+  description: "Derives spawn points along road geometry and updates the spawn-point count on the road.",
   status: "active",
   parameterConfiguration: {
-    roadId: reqStr(),
-    name: reqStr(),
+    entityId: reqStr(),
+    osmId: reqStr(),
+    roadType: reqStr(),
     lengthMeters: reqDbl(),
-    laneCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -402,13 +509,13 @@ export const actionValidateStaticObstacleBounds = defineCreateObjectAction({
   objectType: objBuilding,
   apiName: "validate-static-obstacle-bounds",
   displayName: "Validate Static Obstacle Bounds",
-  description: "Validate that a Building's static-obstacle bounding box is consistent with its centre coordinates and does not overlap adjacent roads.",
+  description: "Computes and validates AABB static-obstacle bounds for a building, updating the bounds field.",
   status: "active",
   parameterConfiguration: {
-    buildingId: reqStr(),
-    name: reqStr(),
-    centreX: reqDbl(),
-    centreY: reqDbl(),
+    entityId: reqStr(),
+    osmId: reqStr(),
+    buildingType: reqStr(),
+    heightMeters: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -421,13 +528,13 @@ export const actionUpdateSceneConfig = defineCreateObjectAction({
   objectType: objSceneConfig,
   apiName: "update-scene-config",
   displayName: "Update Scene Configuration",
-  description: "Update physics stepping parameters, agent limits, or spawn density on a SceneConfig artifact.",
+  description: "Updates the scene configuration including validation digest, execution mode, and egress posture.",
   status: "active",
   parameterConfiguration: {
-    configId: reqStr(),
-    configName: reqStr(),
-    maxAgents: reqInt(),
-    physicsStepHz: reqDbl(),
+    entityId: reqStr(),
+    configVersion: reqStr(),
+    statusLabel: reqStr(),
+    domainRef: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

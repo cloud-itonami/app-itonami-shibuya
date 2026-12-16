@@ -17,18 +17,20 @@ import type {
 
 export namespace Building {
   export type PropertyKeys =
-    | 'buildingId'
-    | 'centreX'
-    | 'centreY'
+    | 'buildingType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'footprintArea'
     | 'governanceStatus'
-    | 'name'
-    | 'obstacleMaxX'
-    | 'obstacleMinX'
-    | 'obstacleMinY'
-    | 'sceneId'
+    | 'heightMeters'
+    | 'isStaticObstacle'
+    | 'ontologyVerificationState'
+    | 'osmId'
+    | 'repositoryAnchorId'
+    | 'staticObstacleBounds'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -40,21 +42,15 @@ export namespace Building {
     /**
      *   property status: active
      *
-     *   display name: 'BuildingId'
+     *   display name: 'BuildingType'
      */
-    readonly buildingId: $PropType['string'];
+    readonly buildingType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CentreX'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly centreX: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CentreY'
-     */
-    readonly centreY: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +66,21 @@ export namespace Building {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FootprintArea'
+     */
+    readonly footprintArea: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -82,33 +90,39 @@ export namespace Building {
     /**
      *   property status: active
      *
-     *   display name: 'Name'
+     *   display name: 'HeightMeters'
      */
-    readonly name: $PropType['string'] | undefined;
+    readonly heightMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObstacleMaxX'
+     *   display name: 'IsStaticObstacle'
      */
-    readonly obstacleMaxX: $PropType['double'] | undefined;
+    readonly isStaticObstacle: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObstacleMinX'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly obstacleMinX: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObstacleMinY'
+     *   display name: 'OsmId'
      */
-    readonly obstacleMinY: $PropType['double'] | undefined;
+    readonly osmId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SceneId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sceneId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StaticObstacleBounds'
+     */
+    readonly staticObstacleBounds: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -142,16 +156,16 @@ export interface Building extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Building';
-  primaryKeyApiName: 'buildingId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Building.ObjectSet;
     props: Building.Props;
     linksType: Building.Links;
     strictProps: Building.StrictProps;
-    requiredProps: 'buildingId';
+    requiredProps: 'entityId';
     apiName: 'Building';
-    description: 'A building entity within the Shibuya scene, derived from OSM city mesh data with static-obstacle bounds.';
+    description: 'A building entity within the Shibuya scene, carrying OSM-derived geometry and static-obstacle bounds.';
     displayName: 'Building';
     icon: {
       type: 'blueprint';
@@ -160,36 +174,30 @@ export interface Building extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       scene: $ObjectMetadata.Link<ShibuyaScene, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'buildingId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BuildingId'
+       *   display name: 'BuildingType'
        */
-      buildingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      buildingType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CentreX'
+       *   display name: 'CanonicalTargetId'
        */
-      centreX: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CentreY'
-       */
-      centreY: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +213,21 @@ export interface Building extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FootprintArea'
+       */
+      footprintArea: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,33 +237,39 @@ export interface Building extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Name'
+       *   display name: 'HeightMeters'
        */
-      name: $PropertyDef<'string', 'nullable', 'single'>;
+      heightMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObstacleMaxX'
+       *   display name: 'IsStaticObstacle'
        */
-      obstacleMaxX: $PropertyDef<'double', 'nullable', 'single'>;
+      isStaticObstacle: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObstacleMinX'
+       *   display name: 'OntologyVerificationState'
        */
-      obstacleMinX: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObstacleMinY'
+       *   display name: 'OsmId'
        */
-      obstacleMinY: $PropertyDef<'double', 'nullable', 'single'>;
+      osmId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SceneId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sceneId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StaticObstacleBounds'
+       */
+      staticObstacleBounds: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,7 +285,7 @@ export interface Building extends $ObjectTypeDefinition {
     };
     rid: 'ri.Building';
     status: 'ACTIVE';
-    titleProperty: 'buildingId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -269,7 +295,7 @@ export const Building = {
   type: 'object',
   apiName: 'Building',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'buildingId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Building',

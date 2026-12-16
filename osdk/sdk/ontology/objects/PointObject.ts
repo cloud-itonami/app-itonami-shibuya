@@ -17,17 +17,19 @@ import type {
 
 export namespace PointObject {
   export type PropertyKeys =
-    | 'assetType'
+    | 'canonicalTargetId'
     | 'colourHex'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'footprintRadius'
+    | 'footprintRadiusMeters'
     | 'governanceStatus'
-    | 'pointObjectId'
-    | 'positionX'
-    | 'positionY'
-    | 'sceneId'
+    | 'isStaticObstacle'
+    | 'ontologyVerificationState'
+    | 'osmId'
+    | 'pointType'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -39,9 +41,9 @@ export namespace PointObject {
     /**
      *   property status: active
      *
-     *   display name: 'AssetType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assetType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,15 +65,21 @@ export namespace PointObject {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FootprintRadius'
+     *   display name: 'FootprintRadiusMeters'
      */
-    readonly footprintRadius: $PropType['double'] | undefined;
+    readonly footprintRadiusMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +89,33 @@ export namespace PointObject {
     /**
      *   property status: active
      *
-     *   display name: 'PointObjectId'
+     *   display name: 'IsStaticObstacle'
      */
-    readonly pointObjectId: $PropType['string'];
+    readonly isStaticObstacle: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PositionX'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly positionX: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PositionY'
+     *   display name: 'OsmId'
      */
-    readonly positionY: $PropType['double'] | undefined;
+    readonly osmId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SceneId'
+     *   display name: 'PointType'
      */
-    readonly sceneId: $PropType['string'] | undefined;
+    readonly pointType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +149,16 @@ export interface PointObject extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PointObject';
-  primaryKeyApiName: 'pointObjectId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PointObject.ObjectSet;
     props: PointObject.Props;
     linksType: PointObject.Links;
     strictProps: PointObject.StrictProps;
-    requiredProps: 'pointObjectId';
+    requiredProps: 'entityId';
     apiName: 'PointObject';
-    description: 'A point-asset entity (e.g. traffic light, sign, lamp) within the scene with footprint and colour lookup data.';
+    description: 'A point-asset entity (traffic light, sign, lamppost) with footprint and colour lookup data.';
     displayName: 'Point Object';
     icon: {
       type: 'blueprint';
@@ -153,24 +167,24 @@ export interface PointObject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       scene: $ObjectMetadata.Link<ShibuyaScene, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'pointObjectId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssetType'
+       *   display name: 'CanonicalTargetId'
        */
-      assetType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,15 +206,21 @@ export interface PointObject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FootprintRadius'
+       *   display name: 'FootprintRadiusMeters'
        */
-      footprintRadius: $PropertyDef<'double', 'nullable', 'single'>;
+      footprintRadiusMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +230,33 @@ export interface PointObject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PointObjectId'
+       *   display name: 'IsStaticObstacle'
        */
-      pointObjectId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isStaticObstacle: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PositionX'
+       *   display name: 'OntologyVerificationState'
        */
-      positionX: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PositionY'
+       *   display name: 'OsmId'
        */
-      positionY: $PropertyDef<'double', 'nullable', 'single'>;
+      osmId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SceneId'
+       *   display name: 'PointType'
        */
-      sceneId: $PropertyDef<'string', 'nullable', 'single'>;
+      pointType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +272,7 @@ export interface PointObject extends $ObjectTypeDefinition {
     };
     rid: 'ri.PointObject';
     status: 'ACTIVE';
-    titleProperty: 'pointObjectId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const PointObject = {
   type: 'object',
   apiName: 'PointObject',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'pointObjectId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PointObject',

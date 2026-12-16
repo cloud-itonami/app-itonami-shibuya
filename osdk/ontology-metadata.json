@@ -2,7 +2,7 @@
   "actionTypes": {
     "compute-road-spawn-points": {
       "apiName": "compute-road-spawn-points",
-      "description": "Derive road-sampled spawn points along a Road segment for agent placement during simulation initialization.",
+      "description": "Derives spawn points along road geometry and updates the spawn-point count on the road.",
       "displayName": "Compute Road Spawn Points",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,6 +35,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -97,7 +115,7 @@
           },
           "description": "",
           "displayName": "LaneCount",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "lengthMeters": {
@@ -109,39 +127,48 @@
           "required": true,
           "typeClasses": []
         },
-        "name": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Name",
-          "required": true,
-          "typeClasses": []
-        },
-        "roadId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RoadId",
-          "required": true,
-          "typeClasses": []
-        },
-        "sceneId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SceneId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "speedLimitKph": {
+        "osmId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SpeedLimitKph",
+          "displayName": "OsmId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "roadType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RoadType",
+          "required": true,
+          "typeClasses": []
+        },
+        "spawnPointCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SpawnPointCount",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "generate-agent-urdf": {
       "apiName": "generate-agent-urdf",
-      "description": "Generate a 4-DOF URDF kinematic structure for a KamiAgent based on its agent type and mass properties.",
+      "description": "Generates a 4-DOF agent URDF from the kami-genesis template and assigns it to the agent.",
       "displayName": "Generate Agent URDF",
       "operations": [
         {
@@ -178,15 +205,6 @@
         }
       ],
       "parameters": {
-        "agentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AgentId",
-          "required": true,
-          "typeClasses": []
-        },
         "agentType": {
           "dataType": {
             "type": "string"
@@ -194,6 +212,15 @@
           "description": "",
           "displayName": "AgentType",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -205,21 +232,21 @@
           "required": true,
           "typeClasses": []
         },
-        "dofCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DofCount",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -294,6 +321,15 @@
           "required": false,
           "typeClasses": []
         },
+        "jointCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "JointCount",
+          "required": false,
+          "typeClasses": []
+        },
         "massKg": {
           "dataType": {
             "type": "double"
@@ -303,21 +339,30 @@
           "required": false,
           "typeClasses": []
         },
-        "roadId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RoadId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "spawnRoadId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SpawnRoadId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "spawnPointIndex": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SpawnPointIndex",
           "required": true,
           "typeClasses": []
         },
@@ -328,6 +373,15 @@
           "description": "",
           "displayName": "UpdatedAt",
           "required": false,
+          "typeClasses": []
+        },
+        "urdfPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "UrdfPath",
+          "required": true,
           "typeClasses": []
         },
         "validationDigest": {
@@ -345,7 +399,7 @@
     },
     "parse-scene-edn": {
       "apiName": "parse-scene-edn",
-      "description": "Parse a scene EDN file from the resources directory into a ShibuyaScene object, extracting buildings, roads, and point objects.",
+      "description": "Parses a scene EDN file into a ShibuyaScene object, populating building, road, and point-object counts.",
       "displayName": "Parse Scene EDN",
       "operations": [
         {
@@ -354,21 +408,21 @@
         }
       ],
       "parameters": {
-        "blueprintId": {
+        "buildingCount": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "BlueprintId",
+          "displayName": "BuildingCount",
           "required": true,
           "typeClasses": []
         },
-        "configId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConfigId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -387,6 +441,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -452,22 +515,49 @@
             }
           }
         },
-        "isicRev5Code": {
+        "lastParsedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IsicRev5Code",
-          "required": true,
+          "displayName": "LastParsedAt",
+          "required": false,
           "typeClasses": []
         },
-        "sceneId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SceneId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pointObjectCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PointObjectCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "roadCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RoadCount",
+          "required": false,
           "typeClasses": []
         },
         "sceneName": {
@@ -476,6 +566,15 @@
           },
           "description": "",
           "displayName": "SceneName",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourceEdnPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceEdnPath",
           "required": true,
           "typeClasses": []
         },
@@ -503,7 +602,7 @@
     },
     "update-scene-config": {
       "apiName": "update-scene-config",
-      "description": "Update physics stepping parameters, agent limits, or spawn density on a SceneConfig artifact.",
+      "description": "Updates the scene configuration including validation digest, execution mode, and egress posture.",
       "displayName": "Update Scene Configuration",
       "operations": [
         {
@@ -512,21 +611,21 @@
         }
       ],
       "parameters": {
-        "configId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConfigId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "configName": {
+        "configVersion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConfigName",
+          "displayName": "ConfigVersion",
           "required": true,
           "typeClasses": []
         },
@@ -539,12 +638,30 @@
           "required": true,
           "typeClasses": []
         },
+        "domainRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainRef",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -610,31 +727,31 @@
             }
           }
         },
-        "maxAgents": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MaxAgents",
-          "required": true,
-          "typeClasses": []
-        },
-        "physicsStepHz": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PhysicsStepHz",
-          "required": true,
-          "typeClasses": []
-        },
-        "spawnDensity": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "SpawnDensity",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,7 +778,7 @@
     },
     "validate-static-obstacle-bounds": {
       "apiName": "validate-static-obstacle-bounds",
-      "description": "Validate that a Building's static-obstacle bounding box is consistent with its centre coordinates and does not overlap adjacent roads.",
+      "description": "Computes and validates AABB static-obstacle bounds for a building, updating the bounds field.",
       "displayName": "Validate Static Obstacle Bounds",
       "operations": [
         {
@@ -670,31 +787,22 @@
         }
       ],
       "parameters": {
-        "buildingId": {
+        "buildingType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BuildingId",
+          "displayName": "BuildingType",
           "required": true,
           "typeClasses": []
         },
-        "centreX": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CentreX",
-          "required": true,
-          "typeClasses": []
-        },
-        "centreY": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CentreY",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -712,6 +820,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -741,6 +858,15 @@
               }
             }
           }
+        },
+        "footprintArea": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FootprintArea",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -777,48 +903,57 @@
             }
           }
         },
-        "name": {
+        "heightMeters": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "Name",
+          "displayName": "HeightMeters",
           "required": true,
           "typeClasses": []
         },
-        "obstacleMaxX": {
+        "isStaticObstacle": {
           "dataType": {
-            "type": "double"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "ObstacleMaxX",
+          "displayName": "IsStaticObstacle",
           "required": false,
           "typeClasses": []
         },
-        "obstacleMinX": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ObstacleMinX",
-          "required": false,
-          "typeClasses": []
-        },
-        "obstacleMinY": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ObstacleMinY",
-          "required": false,
-          "typeClasses": []
-        },
-        "sceneId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SceneId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "osmId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OsmId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "staticObstacleBounds": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StaticObstacleBounds",
           "required": false,
           "typeClasses": []
         },
@@ -847,117 +982,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-shibuya under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Building": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -969,8 +1096,8 @@
           "apiName": "scene",
           "cardinality": "ONE",
           "displayName": "scene",
-          "foreignKeyPropertyApiName": "sceneId",
-          "linkTypeRid": "ri.ShibuyaScene.scene-contains-building.Building",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ShibuyaScene.contains-building.Building",
           "objectTypeApiName": "ShibuyaScene",
           "status": "ACTIVE"
         }
@@ -979,7 +1106,7 @@
         "aliases": [],
         "apiName": "Building",
         "datasources": [],
-        "description": "A building entity within the Shibuya scene, derived from OSM city mesh data with static-obstacle bounds.",
+        "description": "A building entity within the Shibuya scene, carrying OSM-derived geometry and static-obstacle bounds.",
         "displayName": "Building",
         "icon": {
           "color": "#2D72D2",
@@ -987,38 +1114,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "buildingId",
+        "primaryKey": "entityId",
         "properties": {
-          "buildingId": {
+          "buildingType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BuildingId",
-            "rid": "ri.Building.buildingId",
+            "displayName": "BuildingType",
+            "rid": "ri.Building.buildingType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "centreX": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CentreX",
-            "rid": "ri.Building.centreX",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "centreY": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "CentreY",
-            "rid": "ri.Building.centreY",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Building.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1049,12 +1164,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Building.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.Building.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "footprintArea": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FootprintArea",
+            "rid": "ri.Building.footprintArea",
             "status": {
               "type": "active"
             },
@@ -1073,60 +1212,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "name": {
+          "heightMeters": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "HeightMeters",
+            "rid": "ri.Building.heightMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isStaticObstacle": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsStaticObstacle",
+            "rid": "ri.Building.isStaticObstacle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Name",
-            "rid": "ri.Building.name",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Building.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "obstacleMaxX": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ObstacleMaxX",
-            "rid": "ri.Building.obstacleMaxX",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "obstacleMinX": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ObstacleMinX",
-            "rid": "ri.Building.obstacleMinX",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "obstacleMinY": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ObstacleMinY",
-            "rid": "ri.Building.obstacleMinY",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sceneId": {
+          "osmId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SceneId",
-            "rid": "ri.Building.sceneId",
+            "displayName": "OsmId",
+            "rid": "ri.Building.osmId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Building.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "staticObstacleBounds": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StaticObstacleBounds",
+            "rid": "ri.Building.staticObstacleBounds",
             "status": {
               "type": "active"
             },
@@ -1160,14 +1311,14 @@
         },
         "rid": "ri.Building",
         "status": "ACTIVE",
-        "titleProperty": "buildingId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KamiAgent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1176,11 +1327,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "spawnRoad",
-          "cardinality": "ONE",
-          "displayName": "spawnRoad",
-          "foreignKeyPropertyApiName": "roadId",
-          "linkTypeRid": "ri.Road.road-spawn-point-for-agent.KamiAgent",
+          "apiName": "spawnedAgents",
+          "cardinality": "MANY",
+          "displayName": "spawnedAgents",
+          "linkTypeRid": "ri.KamiAgent.spawned-on-road.Road",
           "objectTypeApiName": "Road",
           "status": "ACTIVE"
         }
@@ -1189,7 +1339,7 @@
         "aliases": [],
         "apiName": "KamiAgent",
         "datasources": [],
-        "description": "A 4-DOF multi-agent entity in the kami-genesis full-physics simulation, with URDF-generated kinematic structure.",
+        "description": "A 4-DOF physics agent generated from the kami-genesis URDF template, positioned within the scene.",
         "displayName": "Kami Agent",
         "icon": {
           "color": "#2D72D2",
@@ -1197,26 +1347,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "agentId",
+        "primaryKey": "entityId",
         "properties": {
-          "agentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AgentId",
-            "rid": "ri.KamiAgent.agentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "agentType": {
             "dataType": {
               "type": "string"
             },
             "displayName": "AgentType",
             "rid": "ri.KamiAgent.agentType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KamiAgent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1235,24 +1385,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dofCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DofCount",
-            "rid": "ri.KamiAgent.dofCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.KamiAgent.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.KamiAgent.entityId",
             "status": {
               "type": "active"
             },
@@ -1295,6 +1445,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "jointCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "JointCount",
+            "rid": "ri.KamiAgent.jointCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "massKg": {
             "dataType": {
               "type": "double"
@@ -1307,24 +1469,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "roadId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoadId",
-            "rid": "ri.KamiAgent.roadId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KamiAgent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "spawnRoadId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SpawnRoadId",
-            "rid": "ri.KamiAgent.spawnRoadId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KamiAgent.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "spawnPointIndex": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SpawnPointIndex",
+            "rid": "ri.KamiAgent.spawnPointIndex",
             "status": {
               "type": "active"
             },
@@ -1337,6 +1511,18 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.KamiAgent.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "urdfPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "UrdfPath",
+            "rid": "ri.KamiAgent.urdfPath",
             "status": {
               "type": "active"
             },
@@ -1358,14 +1544,14 @@
         },
         "rid": "ri.KamiAgent",
         "status": "ACTIVE",
-        "titleProperty": "agentId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PointObject": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1377,8 +1563,8 @@
           "apiName": "scene",
           "cardinality": "ONE",
           "displayName": "scene",
-          "foreignKeyPropertyApiName": "sceneId",
-          "linkTypeRid": "ri.ShibuyaScene.scene-contains-point-object.PointObject",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ShibuyaScene.contains-point-object.PointObject",
           "objectTypeApiName": "ShibuyaScene",
           "status": "ACTIVE"
         }
@@ -1387,7 +1573,7 @@
         "aliases": [],
         "apiName": "PointObject",
         "datasources": [],
-        "description": "A point-asset entity (e.g. traffic light, sign, lamp) within the scene with footprint and colour lookup data.",
+        "description": "A point-asset entity (traffic light, sign, lamppost) with footprint and colour lookup data.",
         "displayName": "Point Object",
         "icon": {
           "color": "#2D72D2",
@@ -1395,14 +1581,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "pointObjectId",
+        "primaryKey": "entityId",
         "properties": {
-          "assetType": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssetType",
-            "rid": "ri.PointObject.assetType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PointObject.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1445,6 +1631,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.PointObject.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1457,12 +1655,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "footprintRadius": {
+          "footprintRadiusMeters": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "FootprintRadius",
-            "rid": "ri.PointObject.footprintRadius",
+            "displayName": "FootprintRadiusMeters",
+            "rid": "ri.PointObject.footprintRadiusMeters",
             "status": {
               "type": "active"
             },
@@ -1481,48 +1679,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pointObjectId": {
+          "isStaticObstacle": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsStaticObstacle",
+            "rid": "ri.PointObject.isStaticObstacle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PointObjectId",
-            "rid": "ri.PointObject.pointObjectId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PointObject.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "positionX": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "PositionX",
-            "rid": "ri.PointObject.positionX",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "positionY": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "PositionY",
-            "rid": "ri.PointObject.positionY",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sceneId": {
+          "osmId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SceneId",
-            "rid": "ri.PointObject.sceneId",
+            "displayName": "OsmId",
+            "rid": "ri.PointObject.osmId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pointType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PointType",
+            "rid": "ri.PointObject.pointType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PointObject.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1556,14 +1766,14 @@
         },
         "rid": "ri.PointObject",
         "status": "ACTIVE",
-        "titleProperty": "pointObjectId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Road": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1575,16 +1785,17 @@
           "apiName": "scene",
           "cardinality": "ONE",
           "displayName": "scene",
-          "foreignKeyPropertyApiName": "sceneId",
-          "linkTypeRid": "ri.ShibuyaScene.scene-contains-road.Road",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ShibuyaScene.contains-road.Road",
           "objectTypeApiName": "ShibuyaScene",
           "status": "ACTIVE"
         },
         {
-          "apiName": "spawnedAgents",
-          "cardinality": "MANY",
-          "displayName": "spawnedAgents",
-          "linkTypeRid": "ri.Road.road-spawn-point-for-agent.KamiAgent",
+          "apiName": "road",
+          "cardinality": "ONE",
+          "displayName": "road",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KamiAgent.spawned-on-road.Road",
           "objectTypeApiName": "KamiAgent",
           "status": "ACTIVE"
         }
@@ -1593,7 +1804,7 @@
         "aliases": [],
         "apiName": "Road",
         "datasources": [],
-        "description": "A road segment within the Shibuya scene mesh, used for road-sampled agent spawn points.",
+        "description": "A road segment within the Shibuya scene, used for spawn-point sampling and agent pathfinding.",
         "displayName": "Road",
         "icon": {
           "color": "#2D72D2",
@@ -1601,8 +1812,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "roadId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Road.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1621,6 +1844,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.Road.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Road.entityId",
             "status": {
               "type": "active"
             },
@@ -1675,48 +1910,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "name": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Name",
-            "rid": "ri.Road.name",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Road.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "roadId": {
+          "osmId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoadId",
-            "rid": "ri.Road.roadId",
+            "displayName": "OsmId",
+            "rid": "ri.Road.osmId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sceneId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SceneId",
-            "rid": "ri.Road.sceneId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Road.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "speedLimitKph": {
+          "roadType": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SpeedLimitKph",
-            "rid": "ri.Road.speedLimitKph",
+            "displayName": "RoadType",
+            "rid": "ri.Road.roadType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "spawnPointCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SpawnPointCount",
+            "rid": "ri.Road.spawnPointCount",
             "status": {
               "type": "active"
             },
@@ -1750,14 +1997,14 @@
         },
         "rid": "ri.Road",
         "status": "ACTIVE",
-        "titleProperty": "roadId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SceneConfig": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1766,10 +2013,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "configuredScenes",
-          "cardinality": "MANY",
-          "displayName": "configuredScenes",
-          "linkTypeRid": "ri.SceneConfig.scene-configures-scene.ShibuyaScene",
+          "apiName": "governedScenes",
+          "cardinality": "ONE",
+          "displayName": "governedScenes",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ShibuyaScene.governed-scene-config.SceneConfig",
           "objectTypeApiName": "ShibuyaScene",
           "status": "ACTIVE"
         }
@@ -1778,7 +2026,7 @@
         "aliases": [],
         "apiName": "SceneConfig",
         "datasources": [],
-        "description": "EDN configuration artifact that defines scene parameters, agent counts, and physics stepping settings for a simulation run.",
+        "description": "Configuration artifact controlling scene-level parameters, validation rules, and execution mode.",
         "displayName": "Scene Configuration",
         "icon": {
           "color": "#2D72D2",
@@ -1786,26 +2034,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "configId",
+        "primaryKey": "entityId",
         "properties": {
-          "configId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConfigId",
-            "rid": "ri.SceneConfig.configId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SceneConfig.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "configName": {
+          "configVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConfigName",
-            "rid": "ri.SceneConfig.configName",
+            "displayName": "ConfigVersion",
+            "rid": "ri.SceneConfig.configVersion",
             "status": {
               "type": "active"
             },
@@ -1824,12 +2072,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "domainRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainRef",
+            "rid": "ri.SceneConfig.domainRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SceneConfig.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SceneConfig.entityId",
             "status": {
               "type": "active"
             },
@@ -1860,36 +2132,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxAgents": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "MaxAgents",
-            "rid": "ri.SceneConfig.maxAgents",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SceneConfig.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "physicsStepHz": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PhysicsStepHz",
-            "rid": "ri.SceneConfig.physicsStepHz",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SceneConfig.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "spawnDensity": {
+          "statusLabel": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SpawnDensity",
-            "rid": "ri.SceneConfig.spawnDensity",
+            "displayName": "StatusLabel",
+            "rid": "ri.SceneConfig.statusLabel",
             "status": {
               "type": "active"
             },
@@ -1923,14 +2195,14 @@
         },
         "rid": "ri.SceneConfig",
         "status": "ACTIVE",
-        "titleProperty": "configId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ShibuyaScene": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1942,7 +2214,7 @@
           "apiName": "buildings",
           "cardinality": "MANY",
           "displayName": "buildings",
-          "linkTypeRid": "ri.ShibuyaScene.scene-contains-building.Building",
+          "linkTypeRid": "ri.ShibuyaScene.contains-building.Building",
           "objectTypeApiName": "Building",
           "status": "ACTIVE"
         },
@@ -1950,7 +2222,7 @@
           "apiName": "roads",
           "cardinality": "MANY",
           "displayName": "roads",
-          "linkTypeRid": "ri.ShibuyaScene.scene-contains-road.Road",
+          "linkTypeRid": "ri.ShibuyaScene.contains-road.Road",
           "objectTypeApiName": "Road",
           "status": "ACTIVE"
         },
@@ -1958,17 +2230,34 @@
           "apiName": "pointObjects",
           "cardinality": "MANY",
           "displayName": "pointObjects",
-          "linkTypeRid": "ri.ShibuyaScene.scene-contains-point-object.PointObject",
+          "linkTypeRid": "ri.ShibuyaScene.contains-point-object.PointObject",
           "objectTypeApiName": "PointObject",
           "status": "ACTIVE"
         },
         {
-          "apiName": "config",
-          "cardinality": "ONE",
-          "displayName": "config",
-          "foreignKeyPropertyApiName": "configId",
-          "linkTypeRid": "ri.SceneConfig.scene-configures-scene.ShibuyaScene",
+          "apiName": "sceneConfig",
+          "cardinality": "MANY",
+          "displayName": "sceneConfig",
+          "linkTypeRid": "ri.ShibuyaScene.governed-scene-config.SceneConfig",
           "objectTypeApiName": "SceneConfig",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shibuya-street-digital-twin-to-repository-anchor.ShibuyaScene",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shibuya-street-digital-twin-to-canonical-parent.ShibuyaScene",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1976,7 +2265,7 @@
         "aliases": [],
         "apiName": "ShibuyaScene",
         "datasources": [],
-        "description": "Top-level scene artifact representing the parsed digital-twin environment for the Shibuya district, containing buildings, roads, and point objects.",
+        "description": "Top-level scene artifact representing the parsed EDN scene model for the Shibuya district digital twin.",
         "displayName": "Shibuya Scene",
         "icon": {
           "color": "#2D72D2",
@@ -1984,26 +2273,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "sceneId",
+        "primaryKey": "entityId",
         "properties": {
-          "blueprintId": {
+          "buildingCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "BlueprintId",
-            "rid": "ri.ShibuyaScene.blueprintId",
+            "displayName": "BuildingCount",
+            "rid": "ri.ShibuyaScene.buildingCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "configId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConfigId",
-            "rid": "ri.ShibuyaScene.configId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShibuyaScene.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2034,6 +2323,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ShibuyaScene.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2058,24 +2359,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicRev5Code": {
+          "lastParsedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "IsicRev5Code",
-            "rid": "ri.ShibuyaScene.isicRev5Code",
+            "displayName": "LastParsedAt",
+            "rid": "ri.ShibuyaScene.lastParsedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sceneId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SceneId",
-            "rid": "ri.ShibuyaScene.sceneId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShibuyaScene.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pointObjectCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PointObjectCount",
+            "rid": "ri.ShibuyaScene.pointObjectCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShibuyaScene.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "roadCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RoadCount",
+            "rid": "ri.ShibuyaScene.roadCount",
             "status": {
               "type": "active"
             },
@@ -2088,6 +2425,18 @@
             },
             "displayName": "SceneName",
             "rid": "ri.ShibuyaScene.sceneName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceEdnPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceEdnPath",
+            "rid": "ri.ShibuyaScene.sourceEdnPath",
             "status": {
               "type": "active"
             },
@@ -2121,57 +2470,179 @@
         },
         "rid": "ri.ShibuyaScene",
         "status": "ACTIVE",
-        "titleProperty": "sceneId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shibuyaStreetDigitalTwinGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "shibuyaStreetDigitalTwinGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shibuya-street-digital-twin-to-repository-anchor.ShibuyaScene",
+          "objectTypeApiName": "ShibuyaScene",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shibuyaStreetDigitalTwinDomainItems",
+          "cardinality": "MANY",
+          "displayName": "shibuyaStreetDigitalTwinDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shibuya-street-digital-twin-to-canonical-parent.ShibuyaScene",
+          "objectTypeApiName": "ShibuyaScene",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiShibuya",
-    "description": "Ontology for the Shibuya street digital-twin scene model covering buildings, roads, point objects, agents, and scene configuration artifacts used in the kami-genesis multi-agent simulation.",
+    "description": "Ontology for the Shibuya street digital-twin scene model covering buildings, roads, point objects, agents, scene configuration, and derived geometry artifacts.",
     "displayName": "Shibuya Street Digital-Twin Scene Model",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shibuya-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

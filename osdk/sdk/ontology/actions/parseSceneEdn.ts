@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace parseSceneEdn {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    blueprintId: {
-      displayName: 'BlueprintId';
+    buildingCount: {
+      displayName: 'BuildingCount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    configId: {
-      displayName: 'ConfigId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -35,6 +35,12 @@ export namespace parseSceneEdn {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,20 +53,44 @@ export namespace parseSceneEdn {
       nullable: false;
       type: 'string';
     };
-    isicRev5Code: {
-      displayName: 'IsicRev5Code';
+    lastParsedAt: {
+      displayName: 'LastParsedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    sceneId: {
-      displayName: 'SceneId';
+    pointObjectCount: {
+      displayName: 'PointObjectCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
+    };
+    roadCount: {
+      displayName: 'RoadCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     sceneName: {
       displayName: 'SceneName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    sourceEdnPath: {
+      displayName: 'SourceEdnPath';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,26 +110,36 @@ export namespace parseSceneEdn {
   };
 
   /**
-   * Parse a scene EDN file from the resources directory into a ShibuyaScene object, extracting buildings, roads, and point objects.
+   * Parses a scene EDN file into a ShibuyaScene object, populating building, road, and point-object counts.
    */
   export interface Params {
-    readonly blueprintId: ActionParam.PrimitiveType<'string'>;
+    readonly buildingCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly configId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isicRev5Code: ActionParam.PrimitiveType<'string'>;
+    readonly lastParsedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly sceneId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pointObjectCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly roadCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly sceneName: ActionParam.PrimitiveType<'string'>;
+
+    readonly sourceEdnPath: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace parseSceneEdn {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Parse a scene EDN file from the resources directory into a ShibuyaScene object, extracting buildings, roads, and point objects.
+     * Parses a scene EDN file into a ShibuyaScene object, populating building, road, and point-object counts.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: parseSceneEdn.Params,
@@ -124,28 +164,33 @@ export namespace parseSceneEdn {
 }
 
 /**
- * Parse a scene EDN file from the resources directory into a ShibuyaScene object, extracting buildings, roads, and point objects.
+ * Parses a scene EDN file into a ShibuyaScene object, populating building, road, and point-object counts.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} blueprintId
- * @param {ActionParam.PrimitiveType<"string">} [configId]
+ * @param {ActionParam.PrimitiveType<"integer">} buildingCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} isicRev5Code
- * @param {ActionParam.PrimitiveType<"string">} sceneId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastParsedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [pointObjectCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [roadCount]
  * @param {ActionParam.PrimitiveType<"string">} sceneName
+ * @param {ActionParam.PrimitiveType<"string">} sourceEdnPath
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface parseSceneEdn extends ActionDefinition<parseSceneEdn.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'parseSceneEdn';
-    description: 'Parse a scene EDN file from the resources directory into a ShibuyaScene object, extracting buildings, roads, and point objects.';
+    description: 'Parses a scene EDN file into a ShibuyaScene object, populating building, road, and point-object counts.';
     displayName: 'Parse Scene EDN';
     modifiedEntities: {
       ShibuyaScene: {

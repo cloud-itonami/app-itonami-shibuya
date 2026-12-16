@@ -17,31 +17,28 @@ import type {
 
 export namespace KamiAgent {
   export type PropertyKeys =
-    | 'agentId'
     | 'agentType'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dofCount'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'jointCount'
     | 'massKg'
-    | 'roadId'
-    | 'spawnRoadId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'spawnPointIndex'
     | 'updatedAt'
+    | 'urdfPath'
     | 'validationDigest';
 
   export interface Links {
-    readonly spawnRoad: $SingleLinkAccessor<Road>;
+    readonly spawnedAgents: Road.ObjectSet;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'AgentId'
-     */
-    readonly agentId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -51,21 +48,27 @@ export namespace KamiAgent {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DofCount'
-     */
-    readonly dofCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,27 +90,45 @@ export namespace KamiAgent {
     /**
      *   property status: active
      *
+     *   display name: 'JointCount'
+     */
+    readonly jointCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'MassKg'
      */
     readonly massKg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoadId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly roadId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpawnRoadId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly spawnRoadId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpawnPointIndex'
+     */
+    readonly spawnPointIndex: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UrdfPath'
+     */
+    readonly urdfPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +156,16 @@ export interface KamiAgent extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KamiAgent';
-  primaryKeyApiName: 'agentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KamiAgent.ObjectSet;
     props: KamiAgent.Props;
     linksType: KamiAgent.Links;
     strictProps: KamiAgent.StrictProps;
-    requiredProps: 'agentId';
+    requiredProps: 'entityId';
     apiName: 'KamiAgent';
-    description: 'A 4-DOF multi-agent entity in the kami-genesis full-physics simulation, with URDF-generated kinematic structure.';
+    description: 'A 4-DOF physics agent generated from the kami-genesis URDF template, positioned within the scene.';
     displayName: 'Kami Agent';
     icon: {
       type: 'blueprint';
@@ -153,24 +174,18 @@ export interface KamiAgent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      spawnRoad: $ObjectMetadata.Link<Road, false>;
+      spawnedAgents: $ObjectMetadata.Link<Road, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'agentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'AgentId'
-       */
-      agentId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,21 +195,27 @@ export interface KamiAgent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DofCount'
-       */
-      dofCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +237,33 @@ export interface KamiAgent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'JointCount'
+       */
+      jointCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'MassKg'
        */
       massKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoadId'
+       *   display name: 'OntologyVerificationState'
        */
-      roadId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpawnRoadId'
+       *   display name: 'RepositoryAnchorId'
        */
-      spawnRoadId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpawnPointIndex'
+       */
+      spawnPointIndex: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,13 +273,19 @@ export interface KamiAgent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'UrdfPath'
+       */
+      urdfPath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KamiAgent';
     status: 'ACTIVE';
-    titleProperty: 'agentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +295,7 @@ export const KamiAgent = {
   type: 'object',
   apiName: 'KamiAgent',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'agentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KamiAgent',
